@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ربط تيك توك</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+<header><h1>ربط تيك توك</h1><p>TikTok login</p></header>
+<section lang="ar">
+  <p id="msg">جارٍ إرجاعك إلى المنصة على جهازك…</p>
+  <p><small>هذه الصفحة لا تحفظ شيئا ولا ترسل شيئا لأي خادم: تنقل رمز الموافقة مباشرة إلى المنصة المحلية على جهازك
+  (127.0.0.1:5577). إذا لم يحدث شيء، تأكد أن المنصة تعمل ثم <a id="again" href="#">اضغط هنا</a>.</small></p>
+</section>
+</main>
+<script>
+  // TikTok يعيد ?code=...&state=... إلى هذه الصفحة العامة، ونمرّرهما كما هما إلى المنصة المحلية فقط.
+  (function () {
+    var q = location.search;
+    var p = new URLSearchParams(q);
+    var msg = document.getElementById("msg");
+    if (p.get("error")) {
+      msg.textContent = "لم تتم الموافقة: " + (p.get("error_description") || p.get("error"));
+      return;
+    }
+    if (!p.get("code")) {
+      msg.textContent = "هذه صفحة الرجوع بعد الدخول إلى تيك توك. ابدأ الربط من إعدادات المنصة على جهازك.";
+      return;
+    }
+    var local = "http://127.0.0.1:5577/tiktok/callback" + q;
+    document.getElementById("again").href = local;
+    history.replaceState(null, "", location.pathname);  // لا يبقى الرمز في سجل المتصفح
+    location.replace(local);
+  })();
+</script>
+</body>
+</html>
