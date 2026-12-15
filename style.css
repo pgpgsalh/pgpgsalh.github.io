@@ -14,3 +14,9 @@ a { color: var(--gold); }
 nav { text-align: center; margin-top: 26px; color: var(--muted); }
 nav a { margin: 0 10px; }
 small { color: var(--muted); }
+.top { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; direction: ltr; padding: 12px 24px; background: var(--card); }
+.top a { margin-left: 18px; text-decoration: none; }
+.top .brand { display: flex; align-items: center; gap: 10px; margin: 0; }
+.brand img, .logo { border-radius: 10px; }
+.shots { display: flex; gap: 12px; margin-bottom: 18px; }
+.shots img { width: calc((100% - 24px) / 3); border-radius: 12px; }
